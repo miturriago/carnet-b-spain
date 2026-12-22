@@ -16,7 +16,8 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1015);--ink:light-dark(#14181f,#eef1f5);--mut:light-dark(#545c68,#a9b2bf);--line:light-dark(#d5d9df,#333a45);--soft:light-dark(#f1f3f5,#181d25);--blue:light-dark(#0a4fa0,#0b4688);--link:light-dark(#0a4fa0,#8dbdf5);--red:light-dark(#c8101c,#ff7a7f);--ok:light-dark(#0b6b3a,#6fd39b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -115,6 +116,70 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:15px}
 .dw input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}.dw input:focus-visible+span{outline:3px solid #ffb800;outline-offset:2px}
 @media(max-width:620px){.plan{padding:16px;margin-inline:-4px}.tasks li{padding:12px}.ta{width:100%}.ta>*{flex:1}.cal li{grid-template-columns:92px 1fr;font-size:15px}.dw{gap:6px}.dw span{width:42px;height:42px}}
 
+</style>
+<style id="ui">
+/* ---------- Capa visual moderna: va al final y manda sobre lo anterior ---------- */
+:root{--page:light-dark(#f3f5fa,#0a0e15);--bg:light-dark(#fff,#121926);--soft:light-dark(#eef2f9,#1a2233);--line:light-dark(#e3e8f1,#263044);--ink:light-dark(#0f172a,#e8edf6);--mut:light-dark(#5b6576,#9aa6ba);
+--blue:light-dark(#1d4ed8,#3b6cf0);--blue2:light-dark(#4f46e5,#6366f1);--link:light-dark(#1d4ed8,#8fb2ff);--tint:light-dark(#e8efff,#1b2a4a);--ok:light-dark(#059669,#34d399);--red:light-dark(#dc2626,#f87171);--fire:#ff7a00;
+--r:16px;--sh:0 1px 2px light-dark(#0f172a0d,#0006),0 4px 16px light-dark(#0f172a0f,#0005);--sh2:0 2px 4px light-dark(#0f172a14,#0007),0 12px 32px light-dark(#0f172a1f,#0008)}
+body{background:var(--page);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;-webkit-font-smoothing:antialiased}
+button,.btn,input,select,textarea{font-family:inherit!important}
+h1,h2,h3{letter-spacing:-.025em}h1{font-weight:800}h2{font-size:clamp(22px,3vw,30px);font-weight:800}h3{font-weight:700}
+main{padding-top:24px}section{margin-bottom:32px}
+/* Botones */
+button,.btn{border:0;border-radius:12px;min-height:46px;padding:11px 18px;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 1px 2px #0002,0 4px 12px light-dark(#1d4ed83d,#0006);transition:transform .15s,box-shadow .15s,filter .15s;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}button:active,.btn:active{transform:translateY(0) scale(.98)}
+button.o,.btn.o{background:var(--tint);color:var(--link);box-shadow:none;border:0}button:disabled{transform:none;filter:none}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+/* Barra superior */
+nav{background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+nav a{color:var(--mut);font-weight:600;border-radius:10px}#nav a{padding:9px 14px;margin-block:8px}#nav a:hover{color:var(--ink);background:var(--soft)}
+nav a.on{box-shadow:none;color:var(--link);background:var(--tint)}nav #streak{background:none}
+nav .brand{font-weight:800;letter-spacing:-.02em}nav .brand img{border-radius:9px}
+/* Fotos de perfil: siempre redondas y con tamaño contenido */
+.av{width:36px;height:36px;max-width:72px;max-height:72px;aspect-ratio:1;border-radius:50%!important;object-fit:cover;flex:none;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:800;overflow:hidden}
+img.av{background:var(--soft)}#auth .av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tint)}
+/* Portada */
+#hero{background:radial-gradient(120% 120% at 10% 0%,#3b82f6 0%,#4f46e5 55%,#312e81 100%);color:#fff;border-radius:0 0 28px 28px}
+#hero h1{color:#fff}#hero p{color:#dbe4ff}#hero .wrap{padding-top:30px;padding-bottom:8px}
+.gan{border-top:0;gap:12px}.gan a{background:#ffffff1f;border:1px solid #ffffff38;outline:0;border-radius:var(--r);backdrop-filter:blur(8px);margin:0;box-shadow:0 8px 24px #0002;transition:background .2s,transform .2s}.gan a:hover{background:#ffffff2e;transform:translateY(-2px)}
+.gan b{font-size:clamp(18px,2.2vw,24px)}.gan span{color:#dbe4ff}
+#road{height:110px;opacity:.9;margin-top:10px}
+/* Superficies */
+.card,.plan,.goal,.tasks li,.lb li,.key,table{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);box-shadow:var(--sh)}
+table{overflow:hidden;border-collapse:separate;border-spacing:0}td,th{border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+.card{padding:20px}a.card{transition:transform .15s,box-shadow .15s}a.card:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--line)}
+.key{background:var(--tint);border-color:transparent;box-shadow:none}
+.plan{background:var(--bg);padding:22px}.tasks li{box-shadow:none;background:var(--page)}.goal{padding:12px 16px}
+.bar{height:8px;background:var(--soft);border-radius:99px}.bar i{border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--blue2))}.gm .bar i{background:linear-gradient(90deg,#ffb000,var(--fire))}
+.tk{border-color:var(--line);background:var(--bg)}.tasks li.ok .tk{background:var(--ok);border-color:var(--ok)}
+/* Tests */
+.op{border:1.5px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:var(--sh);padding:14px 16px;font-weight:500;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+.op:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));transform:none;filter:none}.op.sel{border-color:var(--blue);background:var(--tint)}
+.op.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}.op.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.dots button{border-radius:10px;min-width:44px}
+/* Formularios */
+.f input,.f textarea,.pf select,.pf input{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f textarea:focus,.pf select:focus,.pf input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.chk{border-bottom:1px solid var(--line)}.chk input{accent-color:var(--blue)}
+.code{background:var(--tint);color:var(--link);border-radius:10px}
+.dw span{border:1.5px solid var(--line);background:var(--bg)}.dw input:checked+span{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:transparent}
+/* Liga y racha */
+.lb li.yo{border-color:color-mix(in srgb,var(--fire) 60%,var(--line));background:color-mix(in srgb,var(--fire) 7%,var(--bg))}
+.rk .rkb.on,#streak.on,.gf.on{color:var(--fire)}.hm span{border-radius:12px}.hm .m{background:linear-gradient(135deg,#ffb000,var(--fire))}
+.toast{background:color-mix(in srgb,#0f172a 88%,transparent);backdrop-filter:blur(12px);border:1px solid #ffffff1a;border-radius:20px}
+footer{border-top:1px solid var(--line);background:var(--bg)}
+/* Móvil */
+@media(max-width:760px){
+nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+#nav{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line);box-shadow:0 -6px 20px light-dark(#0f172a0d,#0006)}
+#nav a{margin:6px 2px;padding:6px 0 5px;min-height:52px;border-radius:14px;background:none!important}
+#nav a svg{width:24px;height:24px;padding:3px 12px;box-sizing:content-box;border-radius:99px;transition:background .2s}
+#nav a.on{color:var(--link);box-shadow:none}#nav a.on svg{background:var(--tint)}
+#hero{border-radius:0 0 24px 24px}#hero .wrap{padding-top:20px}#hero h1{font-size:30px}#road{height:70px}
+.gan{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gan a{padding:12px 10px;text-align:center}.gan b{font-size:16px}.gan span{display:none}#hero p{font-size:15px;margin-bottom:16px}
+main{padding-top:18px}.plan{padding:18px}
+}
 </style>
 <main class="wrap" id="app" tabindex="-1"></main>
 <footer><div class="wrap mut"><p>Repaso de estudio con preguntas propias, no son las oficiales de la DGT. Contenido revisado el 22 de diciembre de 2026. Fuentes: <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/">DGT, reforma de octubre de 2026</a>, <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889">RD 518/2026 en el BOE</a>, <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/C-conductores/CRITERIOS-DE-CALIFICACION-SEPTIEMBRE-2019.pdf">criterios del examen práctico</a> y <a href="https://www.dgt.es/comunicacion/noticias/20260817-Asi-funciona-pxp/index.html">permiso por puntos</a>.</p><p id="sync"></p></div></footer>
