@@ -1,6 +1,6 @@
 // Service worker: guarda la app en el móvil para que abra al instante y funcione sin conexión.
 // Sube VERSION cuando quieras forzar que todos descarguen de nuevo los archivos.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "carnetb-" + VERSION;
 const SHELL = ["/", "/index.html", "/app.js", "/firebase.js", "/firebase-config.js", "/manifest.webmanifest", "/icon.svg", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
 // De fuera solo se guardan el SDK de Firebase y las fuentes. Nunca los datos de Firestore ni el login.
