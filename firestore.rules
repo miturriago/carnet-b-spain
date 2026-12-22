@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    // Cada persona solo puede leer y escribir su propio progreso
+    match /progreso/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 900000
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // Código de amigo -> uid. Se puede consultar uno concreto, no listar todos.
+    match /codigos/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && code.size() == 8
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+    }
+
+    // Perfil que ven tus amigos: nombre, foto, puntos y racha
+    match /perfiles/{uid} {
+      function amigos(d) { return d.get('amigos', []); }
+      function valido(d) {
+        return d.keys().hasOnly(['nombre', 'foto', 'codigo', 'amigos', 'sem', 'sp', 'total', 'racha', 'upd'])
+          && d.nombre is string && d.nombre.size() <= 60
+          && d.foto is string && d.foto.size() <= 500
+          && d.amigos is list && d.amigos.size() <= 100
+          && d.sp is int && d.total is int && d.racha is int
+          && d.upd == request.time;
+      }
+      // Solo tú y tus amigos
+      allow read: if signedIn() && (request.auth.uid == uid || request.auth.uid in amigos(resource.data));
+      allow create: if signedIn() && request.auth.uid == uid && valido(request.resource.data);
+      allow update: if signedIn() && (
+        (request.auth.uid == uid && valido(request.resource.data)
+          && request.resource.data.codigo == resource.data.get('codigo', request.resource.data.codigo))
+        // Otra persona solo puede añadirse o quitarse a sí misma de tu lista de amigos
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['amigos'])
+          && (request.resource.data.amigos.toSet().difference(amigos(resource.data).toSet()) == [request.auth.uid].toSet()
+            || amigos(resource.data).toSet().difference(request.resource.data.amigos.toSet()) == [request.auth.uid].toSet())));
+
+      // Mensajes para picar: solo de amigos, solo frases de la lista (m es su número)
+      match /mensajes/{id} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/perfiles/$(uid)).data.get('amigos', [])
+          && request.resource.data.keys().hasOnly(['de', 'nombre', 'm', 't'])
+          && request.resource.data.de == request.auth.uid
+          && request.resource.data.nombre is string && request.resource.data.nombre.size() <= 60
+          && request.resource.data.m is int && request.resource.data.m >= 0 && request.resource.data.m < 12
+          && request.resource.data.t == request.time;
+      }
+    }
+  }
+}
