@@ -11,6 +11,7 @@
       "README.md",
       "data/**",
       "**/.*",
+      "**/.*/**",
       "**/node_modules/**"
     ],
     "headers": [
