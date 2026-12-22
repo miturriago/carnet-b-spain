@@ -1,0 +1,9 @@
+{
+  "name": "carnet-b-spain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Preparación para el examen teórico y práctico del permiso B en España",
+  "author": "Mauricio Maldonado Iturriago",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

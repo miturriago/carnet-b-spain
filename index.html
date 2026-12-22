@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="author" content="Mauricio Maldonado Iturriago">
+<title>Carnet B paso a paso</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1015);--ink:light-dark(#14181f,#eef1f5);--mut:light-dark(#545c68,#a9b2bf);--line:light-dark(#d5d9df,#333a45);--soft:light-dark(#f1f3f5,#181d25);--blue:light-dark(#0a4fa0,#0b4688);--link:light-dark(#0a4fa0,#8dbdf5);--red:light-dark(#c8101c,#ff7a7f);--ok:light-dark(#0b6b3a,#6fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(25px,3.4vw,34px);font-weight:800}h3{font-size:20px}
+p,ul{margin:0 0 1em;max-width:68ch}ul{padding-left:1.2em}li{margin-bottom:.35em}a{color:var(--link)}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}main{padding-block:32px 64px}
+button,.btn{font:600 16px/1.25 Overpass,sans-serif;min-height:46px;padding:10px 18px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.o{background:transparent;color:var(--link);border-color:var(--line)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mut{color:var(--mut)}small{font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}nav a{flex:none;padding:14px 12px;text-decoration:none;color:var(--ink);font-weight:600}nav a.on{box-shadow:inset 0 -4px var(--blue)}
+#hero{background:linear-gradient(#bfe0f5,#eaf5fb);color:#14181f;overflow:hidden}
+#hero .wrap{padding-top:34px}#hero h1{margin-bottom:.2em}#hero p{margin-bottom:22px}
+.gan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:12px solid #7d8791;position:relative}
+.gan a{background:#0a4fa0;color:#fff;border:3px solid #fff;outline:3px solid #0a4fa0;border-radius:10px;padding:16px;text-decoration:none;margin:6px 3px 0}
+.gan b{display:block;font-size:clamp(19px,2.7vw,30px);line-height:1.1}.gan span{display:block;margin-top:6px;font-size:15px}
+#road{display:block;width:100%;height:190px;margin-top:-4px}
+@media(max-width:620px){.gan{grid-template-columns:1fr;gap:6px}.gan a{padding:11px 14px}#road{height:120px}}
+</style>
+<nav aria-label="Secciones"><div class="wrap" id="nav"><a href="#inicio">Inicio</a><a href="#clases">Clases</a><a href="#tests">Tests</a><a href="#practico">Práctico</a><a href="#senales">Señales</a><a href="#cambios">Cambios 2026</a></div></nav>
+<header id="hero"><div class="wrap"><h1>Carnet B paso a paso</h1><p>Primero entiendes la norma, después la practicas y al final te examinas.</p>
+<div class="gan"><a href="#clases"><b>↑ Clases</b><span id="g1">12 temas</span></a><a href="#tests"><b>↑ Tests</b><span id="g2">Por tema y simulacro</span></a><a href="#practico"><b>Práctico ↗</b><span>Faltas, checklist y situaciones</span></a></div></div>
+<svg id="road" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 95Q200 40 420 88T820 74T1200 92V190H0Z" fill="#a9c79b"/><path d="M0 120Q300 84 600 112T1200 116V190H0Z" fill="#7fa86f"/><path d="M560 98h80L1010 190H190Z" fill="#4b525c"/><path d="M566 98h5L230 190h-22ZM629 98h5L992 190h-22Z" fill="#fff"/><path d="M598 104h4l1 12h-6ZM596 126h8l2 18h-12ZM592 156h16l4 34h-24Z" fill="#fff"/><g transform="translate(735 132)"><ellipse cx="32" cy="47" rx="42" ry="6" fill="#343a42"/><path d="M4 22 14 2h36l10 20Z" fill="#a50d17"/><path d="M12 20 19 6h26l7 14Z" fill="#cfe6f4"/><rect y="20" width="64" height="22" rx="6" fill="#d5121e"/><path d="M4 27h10v6H4zM50 27h10v6H50z" fill="#ffd9d9"/><path d="M22 28h20v8H22z" fill="#fff"/><path d="M6 40h12v9H6zM46 40h12v9H46z" fill="#1c2026"/></g></svg></header>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);color:var(--ink);text-decoration:none;display:block}
+a.card:hover{border-color:var(--link)}.card b{display:block;font-size:19px;line-height:1.2;margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--blue)}
+.key{background:var(--soft);border-radius:12px;padding:18px 20px;margin:0 0 22px}.key p:last-child{margin:0}
+section{margin-bottom:40px}.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.sg div{text-align:center;font-size:15px;line-height:1.3}.sg svg{width:92px;height:92px;display:block;margin:0 auto 8px}
+.q{max-width:760px}.q h2{font-size:clamp(21px,2.8vw,27px);line-height:1.3;text-wrap:wrap}.q .pic{display:block;margin:0 0 18px}.pic.s{width:130px}.pic.m{width:100%;max-width:480px;border-radius:12px}
+.op{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);margin-bottom:10px;font-weight:400;font-size:17px}
+.op.sel{border-color:var(--link);background:var(--soft)}.op.good{border-color:var(--ok);opacity:1}.op.bad{border-color:var(--red);opacity:1}.op.good::after{content:" Correcta";color:var(--ok);font-weight:800}.op.bad::after{content:" Tu respuesta";color:var(--red);font-weight:800}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}.dots button{min-height:44px;min-width:44px;padding:4px;font-size:14px}
+.big{font-size:clamp(44px,9vw,76px);font-weight:800;line-height:1}.chk{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;max-width:760px}.chk input{width:24px;height:24px;flex:none;accent-color:#0a4fa0}
+table{border-collapse:collapse;width:100%;max-width:760px;margin-bottom:1em;font-size:16px}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+input[type=range]{width:100%;max-width:560px;height:44px;accent-color:#0a4fa0}.st{display:flex;max-width:760px;height:44px;font-weight:600;font-size:14px;color:#fff;border-radius:8px;overflow:hidden;background:var(--line)}.st i{font-style:normal;display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-width:760px;margin-bottom:14px}.f label{font-weight:600;font-size:15px}.f input,.f textarea{display:block;width:100%;min-height:46px;padding:9px;font:16px Overpass,sans-serif;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.f .w{grid-column:1/-1}
+.lg td,.lg th{padding-inline:4px}.lg button{padding:6px 9px;font-size:14px}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:15px}
+</style>
+<main class="wrap" id="app" tabindex="-1"></main>
+<footer><div class="wrap mut"><p>Repaso de estudio con preguntas propias, no son las oficiales de la DGT. Contenido revisado el 22 de diciembre de 2026. Fuentes: <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/">DGT, reforma de octubre de 2026</a>, <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889">RD 518/2026 en el BOE</a>, <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/C-conductores/CRITERIOS-DE-CALIFICACION-SEPTIEMBRE-2019.pdf">criterios del examen práctico</a> y <a href="https://www.dgt.es/comunicacion/noticias/20260817-Asi-funciona-pxp/index.html">permiso por puntos</a>.</p><p id="sync"></p></div></footer>
+<script src="app.js"></script></body></html>
