@@ -185,6 +185,38 @@ nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 .gan{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gan a{padding:12px 10px;text-align:center}.gan b{font-size:16px}.gan span{display:none}#hero p{font-size:15px;margin-bottom:16px}
 main{padding-top:18px}.plan{padding:18px}
 }
+/* ---------- Clases en tarjetas ---------- */
+.deck{max-width:720px;margin:0 auto}
+.dtop{display:flex;align-items:center;gap:12px;margin-bottom:14px}.dx{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--mut);text-decoration:none;font-weight:800;flex:none}
+.segs{flex:1;display:flex;gap:4px}.segs i{flex:1;height:7px;border-radius:99px;background:var(--line);transition:background .3s}.segs i.d{background:linear-gradient(90deg,var(--blue),var(--blue2))}.segs i.on{background:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}.segs i.q{max-width:16px}.segs i.q.d,.segs i.q.on{background:#f59e0b}
+.dn{font-weight:700;color:var(--mut);font-size:14px;flex:none}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);padding:clamp(20px,4vw,34px);min-height:280px}
+.dcard.in-r{animation:dr .35s cubic-bezier(.2,.9,.3,1)}.dcard.in-l{animation:dl .35s cubic-bezier(.2,.9,.3,1)}@keyframes dr{from{opacity:0;transform:translateX(40px)}}@keyframes dl{from{opacity:0;transform:translateX(-40px)}}
+.dtag{display:inline-block;font-size:13px;font-weight:700;color:var(--link);background:var(--tint);padding:4px 10px;border-radius:99px;margin-bottom:14px}.dtag.qz{color:#92400e;background:#fef3c7}
+.dcard h2{font-size:clamp(24px,3.6vw,32px)}.dcard h2.dq{font-size:clamp(20px,2.8vw,25px);line-height:1.3}
+.dcard p,.dcard li{font-size:17.5px}.dcard p b,.dcard li b{background:var(--tint);color:var(--ink);padding:0 .28em;border-radius:6px}
+.dcard ol{list-style:none;padding:0;counter-reset:n}.dcard ol li{counter-increment:n;position:relative;padding:10px 12px 10px 52px;margin-bottom:8px;background:var(--page);border-radius:14px}
+.dcard ol li::before{content:counter(n);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.dcard ul{list-style:none;padding:0}.dcard ul li{position:relative;padding-left:26px}.dcard ul li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--blue);transform:rotate(45deg)}
+.dfig{margin:4px 0 20px}.fig{display:block;width:100%;max-width:520px;color:var(--ink)}.fig text{fill:currentColor}
+.dnav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}.dall{text-align:center;margin-top:10px}.lk{background:none!important;box-shadow:none!important;color:var(--mut)!important;font-weight:600;text-decoration:underline;min-height:40px}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.fh{margin-top:6px}
+.flip{position:relative;height:150px;padding:0;background:none!important;box-shadow:none!important;perspective:600px;color:var(--ink)}
+.flip>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s cubic-bezier(.3,1.3,.5,1);font-weight:500;font-size:14px;line-height:1.3;text-align:center}
+.ff{background:var(--page);border:1px solid var(--line)}.ff svg{width:84px;height:84px}.ff svg[viewBox="0 0 60 140"]{width:46px;height:108px}
+.fb{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;transform:rotateY(180deg)}.fb b{display:block;font-size:17px;margin-bottom:2px}
+.flip.on .ff{transform:rotateY(-180deg)}.flip.on .fb{transform:rotateY(0)}.flip:hover{transform:none}
+.blink{animation:bl 1s steps(2,jump-none) infinite}@keyframes bl{50%{fill:#374151}}
+.game{background:var(--page);border-radius:18px;padding:14px}.gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.game .pic.m{max-width:100%;margin:0 0 10px}.game svg{display:block;width:100%;border-radius:12px}
+.gq{font-weight:600}.go{display:grid;grid-template-columns:1fr 1fr;gap:8px}.go .op{margin:0}.game .key{margin:12px 0}
+.fin{text-align:center}.fin .key{text-align:left}.fin .row{justify-content:center}.plus{font-size:28px;font-weight:800;color:var(--fire);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.burst{position:relative;width:120px;height:120px;margin:0 auto 6px;display:grid;place-items:center}.burst span{font-size:64px;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.burst i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:3px;animation:cf 1s ease-out forwards;opacity:0}
+.burst i:nth-child(3n){background:#f59e0b}.burst i:nth-child(3n+1){background:var(--blue)}.burst i:nth-child(3n+2){background:#ef4444}
+.burst i:nth-child(1){--a:0deg}.burst i:nth-child(2){--a:30deg}.burst i:nth-child(3){--a:60deg}.burst i:nth-child(4){--a:90deg}.burst i:nth-child(5){--a:120deg}.burst i:nth-child(6){--a:150deg}.burst i:nth-child(7){--a:180deg}.burst i:nth-child(8){--a:210deg}.burst i:nth-child(9){--a:240deg}.burst i:nth-child(10){--a:270deg}.burst i:nth-child(11){--a:300deg}.burst i:nth-child(12){--a:330deg}
+@keyframes cf{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-70px) rotate(200deg)}}
+@media(max-width:620px){.dcard{border-radius:18px;min-height:0;margin-inline:-6px}.go{grid-template-columns:1fr}.flips{grid-template-columns:repeat(3,1fr);gap:8px}.flip{height:118px}.ff svg{width:60px;height:60px}.ff svg[viewBox="0 0 60 140"]{width:34px;height:80px}.flip>span{font-size:12.5px;padding:6px}.fb b{font-size:14px}
+.dnav{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:4;background:linear-gradient(transparent,var(--page) 30%);padding:18px 0 10px;margin-top:0}}
 </style>
 <main class="wrap" id="app" tabindex="-1"></main>
 <footer><div class="wrap mut"><p>Repaso de estudio con preguntas propias, no son las oficiales de la DGT. Contenido revisado el 22 de diciembre de 2026. Fuentes: <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables/">DGT, reforma de octubre de 2026</a>, <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889">RD 518/2026 en el BOE</a>, <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/C-conductores/CRITERIOS-DE-CALIFICACION-SEPTIEMBRE-2019.pdf">criterios del examen práctico</a> y <a href="https://www.dgt.es/comunicacion/noticias/20260817-Asi-funciona-pxp/index.html">permiso por puntos</a>.</p><p id="sync"></p></div></footer>
