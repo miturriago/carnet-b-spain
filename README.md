@@ -57,7 +57,7 @@ La app queda en `https://TU-PROYECTO.web.app`. Si usas un dominio propio, añád
 - `.github/workflows/avisos.yml` ejecuta `scripts/avisos.js` cada hora. Avisa a quien, en su zona horaria, esté en la hora elegida, no haya llegado a la meta, tenga racha y no haya recibido ya el aviso hoy (`ult`). Si un token ya no vale, lo borra.
 - La racha se calcula con `src/racha.js`, el mismo código que usa la app, y tiene en cuenta los protectores.
 - El repo es público, así que el registro de la tarea solo muestra recuentos, nunca datos de nadie.
-- Desde la pestaña **Actions > Avisos de racha > Run workflow** se puede lanzar a mano: con "Solo calcular" no envía nada, y con "Ignorar la hora" avisa ya a quien esté en riesgo.
+- Desde la pestaña **Actions > Avisos de racha > Run workflow** se puede lanzar a mano: con "Solo calcular" no envía nada, y con "Ignorar la hora" avisa ya a quien esté en riesgo, y con "Mandar un mensaje de prueba" comprueba que las notificaciones llegan.
 - GitHub pausa las tareas programadas de un repo público tras 60 días sin commits. Si pasa, se reactiva desde esa misma pestaña.
 
 Para configurarlo en un proyecto nuevo:

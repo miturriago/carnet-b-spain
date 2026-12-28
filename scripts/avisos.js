@@ -3,6 +3,7 @@
 // aún no ha llegado a la meta de hoy, tiene racha y no se le ha avisado ya hoy.
 // Necesita FIREBASE_SERVICE_ACCOUNT (el JSON de una cuenta de servicio del proyecto) en el entorno.
 // AVISOS_PRUEBA=1 calcula a quién avisaría sin enviar nada. AVISOS_YA=1 ignora la hora elegida (para probar).
+// AVISOS_FORZAR=1 manda un mensaje de prueba a todos los dispositivos activos, sin mirar la racha ni contar como aviso del día.
 // El repo es público: el registro solo muestra recuentos, nunca uids, nombres ni tokens.
 import { initializeApp, cert } from "firebase-admin/app";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
@@ -13,7 +14,8 @@ const SA = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!SA) { console.error("Falta FIREBASE_SERVICE_ACCOUNT"); process.exit(1); }
 initializeApp({ credential: cert(JSON.parse(SA)) });
 const db = getFirestore(), fcm = getMessaging();
-const PRUEBA = process.env.AVISOS_PRUEBA === "1", YA = process.env.AVISOS_YA === "1";
+const PRUEBA = process.env.AVISOS_PRUEBA === "1", YA = process.env.AVISOS_YA === "1", FORZAR = process.env.AVISOS_FORZAR === "1";
+const TEST = { title: "✅ Prueba de avisos", body: "Si ves esto, los avisos de racha funcionan. Te avisaremos a tu hora cuando la racha esté en riesgo." };
 const MUERTO = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
 
 async function main() {
@@ -26,11 +28,11 @@ async function main() {
     try { ahora = localNow(tz); } catch { ahora = localNow("Europe/Madrid"); }
     if (!YA && ahora.hour !== (Number.isInteger(a.hora) ? a.hora : 20)) continue;
     c.hora++;
-    if (a.ult === ahora.day) { c.yaAvisados++; continue; }
+    if (!FORZAR && a.ult === ahora.day) { c.yaAvisados++; continue; }
     const pg = await db.doc(`progreso/${doc.id}`).get();
     let s = {};
     try { s = pg.exists ? JSON.parse(pg.data().data) || {} : {}; } catch { /* progreso ilegible: sin aviso */ }
-    const m = mensaje(s, ahora.day);
+    const m = FORZAR ? TEST : mensaje(s, ahora.day);
     if (!m) { c.sinRiesgo++; continue; }
     if (PRUEBA) { c.enviados++; continue; }
     const tokens = a.tokens || [], muertos = [];
@@ -46,7 +48,7 @@ async function main() {
     if (ok) c.enviados++;
     c.tokensBorrados += muertos.length;
     const left = tokens.filter(t => !muertos.includes(t));
-    await doc.ref.update({ ult: ahora.day, ...(muertos.length ? { tokens: left, on: left.length > 0 } : {}), upd: FieldValue.serverTimestamp() });
+    await doc.ref.update({ ...(FORZAR ? {} : { ult: ahora.day }), ...(muertos.length ? { tokens: left, on: left.length > 0 } : {}), upd: FieldValue.serverTimestamp() });
   }
   console.log((PRUEBA ? "[prueba, sin enviar] " : "") + Object.entries(c).map(([k, v]) => `${k}: ${v}`).join(" · "));
 }

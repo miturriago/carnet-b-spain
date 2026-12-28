@@ -15,6 +15,10 @@ on:
         description: "Ignorar la hora elegida (avisar ahora)"
         type: boolean
         default: false
+      forzar:
+        description: "Mandar un mensaje de prueba a todos los dispositivos activos"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -36,3 +40,4 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           AVISOS_PRUEBA: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba && '1' || '0' }}
           AVISOS_YA: ${{ github.event_name == 'workflow_dispatch' && inputs.ya && '1' || '0' }}
+          AVISOS_FORZAR: ${{ github.event_name == 'workflow_dispatch' && inputs.forzar && '1' || '0' }}
