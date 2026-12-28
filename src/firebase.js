@@ -1,6 +1,6 @@
 // Conecta la app con Firebase: login con Google y progreso en Firestore, en progreso/{uid}.
 // app.js escucha el evento "cloud"; si Firebase no está configurado o no carga, recibe null.
-import config from "./firebase-config.js";
+import config, { vapidKey } from "./firebase-config.js";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.5.1/";
 const done = (api) => dispatchEvent(new CustomEvent("cloud", { detail: api }));
@@ -18,6 +18,14 @@ async function start() {
   const provider = new A.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
   const ref = () => F.doc(db, "progreso", auth.currentUser.uid);
+  const aref = () => F.doc(db, "avisos", auth.currentUser.uid), PUSH = "carnetB1push";
+  let M = null;// el SDK de avisos solo se descarga si alguien los activa
+  const messaging = async () => {
+    if (M) return M;
+    const X = await import(/* @vite-ignore */ SDK + "firebase-messaging.js");
+    if (!(await X.isSupported())) throw new Error("Este navegador no admite avisos");
+    return (M = { X, m: X.getMessaging(app) });
+  };
   const parse = (s) => {
     try {
       return JSON.parse(s);
@@ -94,6 +102,34 @@ async function start() {
       F.onSnapshot(F.query(F.collection(db, "perfiles", auth.currentUser.uid, "mensajes"), F.orderBy("t", "desc"), F.limit(20)), (q) =>
         cb(q.docs.map((d) => ({ id: d.id, ...d.data(), t: d.data().t ? d.data().t.toMillis() : Date.now() }))), () => {}),
     unsend: (id) => F.deleteDoc(F.doc(db, "perfiles", auth.currentUser.uid, "mensajes", id)),
+    // ---------- Avisos ----------
+    // avisos/{uid}: los dispositivos (tokens) que quieren aviso, la hora y la zona horaria.
+    // El aviso lo manda scripts/avisos.js desde GitHub Actions, cada hora, a quien tenga la racha en riesgo.
+    pushConfigured: !!vapidKey,
+    pushReady: () => import.meta.env.PROD && "Notification" in self && "serviceWorker" in navigator && "PushManager" in self,
+    async pushGet() {
+      const s = await F.getDoc(aref());
+      return { ...(s.exists() ? s.data() : {}), mine: localStorage.getItem(PUSH) };
+    },
+    async pushOn(hora) {
+      if ((await Notification.requestPermission()) !== "granted") return "denied";
+      const { X, m } = await messaging();
+      const token = await X.getToken(m, { vapidKey, serviceWorkerRegistration: await navigator.serviceWorker.ready });
+      const s = await F.getDoc(aref()), old = s.exists() ? s.data().tokens || [] : [];
+      const tokens = [token, ...old.filter((t) => t !== token)].slice(0, 5);
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Madrid";
+      await F.setDoc(aref(), { tokens, hora, tz: tz.slice(0, 64), on: true, upd: F.serverTimestamp() }, { merge: true });
+      localStorage.setItem(PUSH, token);
+      return "ok";
+    },
+    async pushOff() {
+      const mine = localStorage.getItem(PUSH), s = await F.getDoc(aref());
+      const tokens = (s.exists() ? s.data().tokens || [] : []).filter((t) => t !== mine);
+      await F.setDoc(aref(), { tokens, on: tokens.length > 0, upd: F.serverTimestamp() }, { merge: true });
+      localStorage.removeItem(PUSH);
+      try { const { X, m } = await messaging(); await X.deleteToken(m); } catch { /* ya no estaba */ }
+    },
+    pushHour: (hora) => F.setDoc(aref(), { hora, upd: F.serverTimestamp() }, { merge: true }),
     // Lee lo guardado, lo mezcla con lo local (fn) y lo escribe, todo en una transacción
     async save(fn) {
       const r = ref();

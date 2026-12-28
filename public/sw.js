@@ -18,6 +18,29 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+// Aviso de racha (lo envía scripts/avisos.js con Firebase Cloud Messaging)
+self.addEventListener("push", (e) => {
+  let p = {};
+  try { p = e.data ? e.data.json() : {}; } catch { /* sin datos */ }
+  const d = { ...(p.notification || {}), ...(p.data || {}) };
+  e.waitUntil(self.registration.showNotification(d.title || "Carnet B", {
+    body: d.body || "Entra un momento para no perder tu racha.",
+    icon: "/icons/icon-192.png",
+    badge: "/icons/icon-192.png",
+    tag: d.tag || "racha",
+    data: { url: d.url || "/#racha" },
+  }));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL(e.notification.data?.url || "/", self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
+    const c = cs.find((x) => new URL(x.url).origin === self.location.origin);
+    return c ? c.focus().then(() => c.navigate(url)) : self.clients.openWindow(url);
+  }));
+});
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;

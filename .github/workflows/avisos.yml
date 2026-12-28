@@ -1,0 +1,38 @@
+# Aviso de racha: cada hora mira quién tiene la racha en riesgo a la hora que eligió y le manda una notificación.
+# Necesita el secreto FIREBASE_SERVICE_ACCOUNT (Settings > Secrets and variables > Actions).
+# Ojo: GitHub pausa las tareas programadas de un repo público tras 60 días sin commits; se reactivan desde la pestaña Actions.
+name: Avisos de racha
+on:
+  schedule:
+    - cron: "2 * * * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Solo calcular, sin enviar"
+        type: boolean
+        default: true
+      ya:
+        description: "Ignorar la hora elegida (avisar ahora)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/avisos.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          AVISOS_PRUEBA: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba && '1' || '0' }}
+          AVISOS_YA: ${{ github.event_name == 'workflow_dispatch' && inputs.ya && '1' || '0' }}

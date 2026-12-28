@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "eslint": "^10.17.0",
+    "firebase-admin": "^13.10.0",
     "globals": "^17.15.1",
     "vite": "^8.4.6",
     "vitest": "^4.1.12"

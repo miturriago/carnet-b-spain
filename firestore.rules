@@ -13,6 +13,20 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    // Avisos de racha: tus dispositivos, la hora y la zona horaria. Solo tú los ves y los cambias.
+    // "ult" (último día avisado) solo lo escribe el aviso diario (scripts/avisos.js), con permisos de servidor.
+    match /avisos/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['tokens', 'hora', 'tz', 'on', 'ult', 'upd'])
+        && request.resource.data.tokens is list && request.resource.data.tokens.size() <= 5
+        && request.resource.data.hora is int && request.resource.data.hora >= 0 && request.resource.data.hora <= 23
+        && request.resource.data.tz is string && request.resource.data.tz.size() <= 64
+        && request.resource.data.on is bool
+        && request.resource.data.get('ult', '') == (resource == null ? '' : resource.data.get('ult', ''))
+        && request.resource.data.upd == request.time;
+    }
+
     // Código de amigo -> uid. Se puede consultar uno concreto, no listar todos.
     match /codigos/{code} {
       allow get: if signedIn();

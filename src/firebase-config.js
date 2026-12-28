@@ -2,6 +2,10 @@
 // Cópiala de: Consola de Firebase > Configuración del proyecto > Tus apps > App web > SDK setup > Config.
 // Estos valores no son secretos: la seguridad la ponen las reglas de firestore.rules.
 // De momento apunta al proyecto de pruebas smartseals-prueba.
+// Clave pública para los avisos (Web Push). Se saca de: Consola de Firebase > Configuración del proyecto >
+// Cloud Messaging > Configuración web > Certificados de push web > Generar par de claves. Es pública, no es secreta.
+export const vapidKey = "BBdjUA3XGwFZugN3TYc1iV8OgDoc2_wZ7axXaDiyD7vzzfFls1XqZgHBNYAgT-asrK5OGVTpX8vIlzCJxrIbHEQ";
+
 export default {
   apiKey: "AIzaSyCufVcHCIYNUPUrgZzrzXlkrJ2nVMX-S_4",
   authDomain: "smartseals-prueba.firebaseapp.com",

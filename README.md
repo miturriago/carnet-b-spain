@@ -24,6 +24,7 @@ App para preparar **los dos exámenes** del permiso de conducir B en España: el
 
 - **Plan de estudio**: pones la fecha tentativa del teórico (y del práctico), los minutos al día y los días de la semana. Cada día te dice qué toca y se reajusta solo si te saltas un día.
 - **Rachas**: meta diaria de 10 puntos (1 por pregunta, 10 por clase leída). Cada 7 días seguidos ganas un protector que cubre un día fallado.
+- **Avisos de racha**: si a la hora que eliges (17:00 a 22:00) aún no has llegado a la meta, te llega una notificación al móvil. Se activan en la pantalla de racha. En iPhone hace falta tener la app instalada en la pantalla de inicio (iOS 16.4 o más).
 - **Amigos y liga semanal**: añades amigos con un código o un enlace, compites por puntos de lunes a domingo y puedes picar con frases fijas a quien va por detrás.
 - **App instalable (PWA)**: se añade a la pantalla de inicio del móvil, abre a pantalla completa y funciona sin conexión.
 
@@ -49,6 +50,27 @@ firebase deploy             # comprueba, construye (npm run check) y sube dist/ 
 Antes de subir, `firebase deploy` ejecuta `npm run check`: si falla el lint, un test o la build, no se despliega nada.
 
 La app queda en `https://TU-PROYECTO.web.app`. Si usas un dominio propio, añádelo en Authentication > Settings > Authorized domains.
+
+## Avisos de racha
+
+- La app guarda en `avisos/{uid}` los dispositivos que quieren aviso (tokens de Firebase Cloud Messaging), la hora y la zona horaria.
+- `.github/workflows/avisos.yml` ejecuta `scripts/avisos.js` cada hora. Avisa a quien, en su zona horaria, esté en la hora elegida, no haya llegado a la meta, tenga racha y no haya recibido ya el aviso hoy (`ult`). Si un token ya no vale, lo borra.
+- La racha se calcula con `src/racha.js`, el mismo código que usa la app, y tiene en cuenta los protectores.
+- El repo es público, así que el registro de la tarea solo muestra recuentos, nunca datos de nadie.
+- Desde la pestaña **Actions > Avisos de racha > Run workflow** se puede lanzar a mano: con "Solo calcular" no envía nada, y con "Ignorar la hora" avisa ya a quien esté en riesgo.
+- GitHub pausa las tareas programadas de un repo público tras 60 días sin commits. Si pasa, se reactiva desde esa misma pestaña.
+
+Para configurarlo en un proyecto nuevo:
+
+1. **Clave pública (VAPID)**: Consola de Firebase > Configuración del proyecto > Cloud Messaging > Configuración web > Certificados de push web > *Generar par de claves*. Copia la clave en `vapidKey` de `src/firebase-config.js`. Mientras esté vacía, la app no muestra los avisos.
+2. **Cuenta de servicio**: Configuración del proyecto > Cuentas de servicio > *Generar nueva clave privada*. Guárdala como secreto del repo y borra el archivo:
+
+   ```bash
+   gh secret set FIREBASE_SERVICE_ACCOUNT < ruta/al/archivo.json
+   rm ruta/al/archivo.json
+   ```
+
+3. `firebase deploy` sube también las reglas de `avisos/{uid}`.
 
 ## Desarrollo
 
@@ -105,11 +127,13 @@ Los dibujos de las tarjetas están en `FIG`, en `src/main.js`, y se enganchan po
 | `src/datos/` | Temas, clases, preguntas y práctico |
 | `src/dibujos/senales.js`, `src/dibujos/escenas.js` | Señales y escenas en SVG |
 | `src/riesgo.js` | Vídeos animados de percepción del riesgo |
+| `src/racha.js` | Racha, protectores y texto del aviso (lo usan la app y el servidor) |
+| `scripts/avisos.js`, `.github/workflows/avisos.yml` | Aviso de racha diario desde GitHub Actions |
 | `src/firebase.js`, `src/firebase-config.js` | Login con Google y guardado en Firestore |
 | `public/` | Iconos, manifest y `sw.js` (la build le añade la versión y la lista de archivos) |
 | `tests/` | Tests del contenido |
 | `vite.config.js`, `eslint.config.js` | Build y lint |
-| `firestore.rules` | Progreso privado; perfiles, códigos y mensajes solo entre amigos |
+| `firestore.rules` | Progreso y avisos privados; perfiles, códigos y mensajes solo entre amigos |
 | `firebase.json` | Deploy: sube `dist/` con caché larga para `/assets` |
 
 ## Pendiente

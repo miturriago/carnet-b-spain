@@ -3,6 +3,8 @@ import { L, TM, Q, by, T, CK, FA, DG } from "./contenido.js";
 import { S, sv, tx, tri, red, blu, sq } from "./dibujos/senales.js";
 import { M, cross, round } from "./dibujos/escenas.js";
 import { cl, vbox, vplay } from "./riesgo.js";
+import * as R from "./racha.js";
+const {GOAL}=R;
 
 // ---------- Estado ----------
 const KEY="carnetB1",RESET=Date.UTC(2026,11,28)/* temario por temas: progreso desde cero */;let st={l:{},q:{},ex:[],ck:{},log:{}},run=null,remote=null,busy=false,dirty=false;
@@ -73,16 +75,13 @@ return{t:"Práctico: situaciones dibujadas, faltas y checklist",m:20,ok:Object.v
 const label=x=>x.k==="clase"?`Clase: ${T[x.id]}`:x.k==="test"?`Test: ${T[x.id]}`:x.k==="sim"?"Simulacro":x.k==="fallos"?"Fallos":x.k==="repaso"?"Tema más flojo":"Práctico";
 // ---------- Racha ----------
 // Un día cuenta si llegas a la meta: 1 punto por pregunta, 10 por clase leída. Cada 7 días seguidos ganas un protector (máximo 2) que cubre un día fallado.
-const GOAL=10,FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.6 3.2-1 5-2.6 6.8C7.8 10.6 6 12.6 6 15.5A6 6 0 0 0 12 22a6 6 0 0 0 6-6.3c0-2.4-1.1-4.2-2.3-5.6-.2 1.5-.9 2.6-2 3 .7-3.9-.4-8.5-1.7-11.1Z"/></svg>';
-const act=n=>{st.dy=st.dy||{};const h=hoy();st.dy[h]=(st.dy[h]||0)+n},pts=d=>(st.dy||{})[d]||0,met=d=>pts(d)>=GOAL,frz=d=>(st.su||[]).includes(d);
-const back=(d,n=1)=>{const x=pdt(d);return ymd(new Date(x.getFullYear(),x.getMonth(),x.getDate()-n))};
-const shields=()=>{let v=0;[...(st.se||[]).map(d=>[d,0]),...(st.su||[]).map(d=>[d,1])].sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]).forEach(([,u])=>v=u?Math.max(0,v-1):Math.min(2,v+1));return v};
-const streak=()=>{let n=0,d=met(hoy())?hoy():back(hoy());for(let i=0;i<2000&&(met(d)||frz(d));i++,d=back(d))if(met(d))n++;return n};
+const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.6 3.2-1 5-2.6 6.8C7.8 10.6 6 12.6 6 15.5A6 6 0 0 0 12 22a6 6 0 0 0 6-6.3c0-2.4-1.1-4.2-2.3-5.6-.2 1.5-.9 2.6-2 3 .7-3.9-.4-8.5-1.7-11.1Z"/></svg>';
+const act=n=>{st.dy=st.dy||{};const h=hoy();st.dy[h]=(st.dy[h]||0)+n},pts=d=>R.pts(st,d),met=d=>R.met(st,d);
+const back=R.back,frz=d=>R.frz(st,d);
+const shields=()=>R.shields(st);
+const streak=()=>R.streak(st,hoy());
 const best=()=>{const ks=Object.keys(st.dy||{}).filter(k=>pts(k)).sort();if(!ks.length)return 0;let b=0,n=0;for(let d=ks[0];d<=hoy();d=back(d,-1)){if(met(d)){n++;b=Math.max(b,n)}else if(!frz(d)&&d!==hoy())n=0}return b};
-// Gasta protectores en los días fallados desde la última racha y da uno nuevo cada 7 días
-function settle(){let ch=false;const gap=[];let d=back(hoy()),found=false;for(let i=0;i<30;i++,d=back(d)){if(met(d)||frz(d)){found=true;break}gap.push(d)}
-if(found&&gap.length&&gap.length<=shields()){st.su=[...(st.su||[]),...gap].sort();ch=true}
-const h=hoy(),n=streak();if(met(h)&&n&&n%7===0&&!(st.se||[]).includes(h)){st.se=[...(st.se||[]),h].sort();ch=true}return ch}
+const settle=()=>R.settle(st,hoy());
 let metToday=null;
 function fire(){if(settle())save();const a=document.getElementById("streak");if(!a)return;const n=streak(),ok=met(hoy());
 a.className=ok?"on":"";a.innerHTML=`${FL}<b>${n}</b>`;a.setAttribute("aria-label",`Racha de ${n} ${n===1?"día":"días"}${ok?", meta de hoy cumplida":", te faltan "+(GOAL-pts(hoy()))+" puntos hoy"}`);
@@ -206,7 +205,7 @@ return `<p><a href="#inicio">Inicio</a></p><section class="rk"><div class="rkb${
 <p>${met(h)?"Meta de hoy cumplida. Vuelve mañana para sumar otro día.":`Te faltan ${GOAL-pts(h)} puntos para la meta de hoy. Cada pregunta da 1 punto y cada clase leída, 10.`}</p>
 <div class="grid rks"><div class="card"><b>${b}</b>Mejor racha</div><div class="card"><b>${"🛡️".repeat(sh)||"0"}</b>Protectores</div><div class="card"><b>${pts(h)}</b>Puntos hoy</div></div><p class="mut" style="margin-top:12px">Cada 7 días seguidos ganas un protector (máximo 2). Si un día no llegas a la meta, se gasta solo y no pierdes la racha.</p></section>
 <section><h2>Últimas 5 semanas</h2><div class="hm" role="img" aria-label="Calendario de días cumplidos">${["L","M","X","J","V","S","D"].map(x=>`<span class="hd">${x}</span>`).join("")}${Array((pdt(cells[0]).getDay()+6)%7).fill('<span class="e"></span>').join("")}${cells.map(c=>`<span class="${met(c)?"m":frz(c)?"z":c===h?"t":c<h&&pts(c)?"p":""}" title="${fdate(c,{day:"numeric",month:"short"})}: ${pts(c)} puntos">${pdt(c).getDate()}</span>`).join("")}</div>
-<p class="mut lg2"><span class="m"></span> Meta cumplida <span class="z"></span> Protector usado <span class="p"></span> Algo de práctica</p></section>`},
+<p class="mut lg2"><span class="m"></span> Meta cumplida <span class="z"></span> Protector usado <span class="p"></span> Algo de práctica</p></section>${avisos()}`},
 plan(){const p=PL(),d=p?p.d:[1,2,3,4,5],mi=p?p.mi:30;
 if(!p||editPlan)return `<section><p><a href="#inicio">Inicio</a></p><h2>${p?"Cambiar mi plan":"Arma tu plan de estudio"}</h2><p>Pon una fecha tentativa: luego la puedes cambiar cuando quieras y el plan se reajusta solo.</p>
 <div class="f pf"><div><label for="pt">Fecha del teórico</label><input type="date" id="pt" min="${hoy()}" value="${p?p.t:""}"><button type="button" class="o lk" data-plan-auto>No tengo fecha: propónme una</button></div>
@@ -286,6 +285,25 @@ addEventListener("keydown",e=>{if(!dk||dk.all||!view().startsWith("clase-")||/IN
 app.addEventListener("input",e=>{if(F.includes(e.target.id))ls(KEY+"d",Object.fromEntries(F.map(i=>[i,$("#"+i).value])))});
 app.addEventListener("change",async e=>{if(e.target.id.startsWith("ck")){st.ck[e.target.id.slice(2)]=[e.target.checked?1:0,Date.now()];save()}});
 addEventListener("hashchange",()=>draw(true));setInterval(clock,500);draw();addEventListener("cloud",e=>link(e.detail),{once:true});addEventListener("online",()=>push());setTimeout(()=>{if(cloud===null&&msg.startsWith("Conectando"))sync("No se pudo conectar con Firebase: el progreso se guarda solo en este navegador.")},10000);
+
+// ---------- Avisos de racha ----------
+// Un aviso a la hora elegida si ese día aún no has llegado a la meta y tienes racha. Lo envía scripts/avisos.js.
+const pu={uid:null,info:null,busy:false,msg:""};
+function avisos(){if(!cloud||!cloud.pushConfigured)return "";const box=b=>`<section id="avisos"><h2>Avisos</h2>${b}</section>`;
+if(!user)return box('<p>Entra con Google y podrás recibir un aviso cuando tu racha esté en riesgo.</p>');
+if(!cloud.pushReady())return box(isIOS&&!standalone()?'<p>En iPhone, primero instala la app: en Safari, toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>. Ábrela desde ese icono y activa aquí los avisos.</p>':'<p class="mut">Este navegador no permite avisos. Prueba con Chrome en Android o con la app instalada en iPhone.</p>');
+if(pu.uid!==user.uid){pu.uid=user.uid;pu.info=null;cloud.pushGet().then(i=>{pu.info=i;if(view()==="racha")draw()},()=>{pu.info={};if(view()==="racha")draw()})}
+if(!pu.info)return box('<p class="mut">Cargando…</p>');
+if(Notification.permission==="denied")return box('<p>Tienes los avisos bloqueados para esta web. Actívalos en los ajustes del navegador o del móvil y vuelve aquí.</p>');
+const on=!!(pu.info.on&&pu.info.mine&&(pu.info.tokens||[]).includes(pu.info.mine)),h=Number.isInteger(pu.info.hora)?pu.info.hora:20;
+const sel=`<label class="mut">Hora del aviso <select id="phora">${[17,18,19,20,21,22].map(x=>`<option value="${x}"${x===h?" selected":""}>${x}:00</option>`).join("")}</select></label>`;
+return box(`<p>${on?`Activados en este dispositivo. Si a las <b>${h}:00</b> aún no has llegado a la meta, te avisamos para que no pierdas la racha.`:"Te avisamos a la hora que elijas si ese día aún no has llegado a la meta, para que no pierdas la racha."}</p>
+<div class="row">${sel}<button ${on?'class="o" data-poff':"data-pon"} ${pu.busy?"disabled":""}>${on?"Desactivar en este dispositivo":"Activar avisos"}</button></div>${pu.msg?`<p class="mut" role="status">${esc(pu.msg)}</p>`:""}`)}
+async function avDo(fn,ok){pu.busy=true;pu.msg="";draw();try{const r=await fn();pu.msg=r==="denied"?"No diste permiso para los avisos.":ok}catch(e){console.error(e);pu.msg="No se pudo cambiar. Inténtalo de nuevo."}
+try{pu.info=await cloud.pushGet()}catch{}pu.busy=false;draw()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pon],[data-poff]");if(!b||!cloud||!user)return;const h=+($("#phora")||{}).value||20;
+if("pon"in b.dataset)avDo(()=>cloud.pushOn(h),"Listo: te avisaremos a las "+h+":00 si te falta la meta.");else avDo(()=>cloud.pushOff(),"Avisos desactivados en este dispositivo.")});
+document.addEventListener("change",e=>{if(e.target.id!=="phora"||!cloud||!user||!pu.info||!pu.info.on)return;const h=+e.target.value;avDo(()=>cloud.pushHour(h),"Hora cambiada a las "+h+":00.")});
 
 // Login y guardado en la nube: se carga después para no retrasar la primera pantalla.
 import("./firebase.js");
