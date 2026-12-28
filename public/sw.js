@@ -1,8 +1,8 @@
 // Service worker: guarda la app en el móvil para que abra al instante y funcione sin conexión.
-// Sube VERSION cuando quieras forzar que todos descarguen de nuevo los archivos.
-const VERSION = "v6";
+// VERSION y la lista de archivos los rellena la build (vite.config.js): cada despliegue renueva la caché.
+const VERSION = "__VERSION__";
 const CACHE = "carnetb-" + VERSION;
-const SHELL = ["/", "/index.html", "/app.js", "/firebase.js", "/firebase-config.js", "/manifest.webmanifest", "/icon.svg", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
+const SHELL = [...[/*__ASSETS__*/], "/", "/manifest.webmanifest", "/icon.svg", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
 // De fuera solo se guardan el SDK de Firebase y las fuentes. Nunca los datos de Firestore ni el login.
 const EXTERNAL = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
 

@@ -1,0 +1,159 @@
+{
+ "revision": [
+  [
+   "Fuera del coche",
+   [
+    "Neumáticos: presión a la vista, dibujo y cortes",
+    "Luces: cortas, largas, intermitentes, freno, marcha atrás y antiniebla",
+    "Matrículas y cristales limpios",
+    "Sin fugas debajo del coche"
+   ]
+  ],
+  [
+   "Bajo el capó",
+   [
+    "Abrir y asegurar el capó",
+    "Varilla o testigo del aceite",
+    "Refrigerante, entre mínimo y máximo",
+    "Líquido de frenos",
+    "Depósito del limpiaparabrisas",
+    "Batería y sus bornes"
+   ]
+  ],
+  [
+   "Dentro",
+   [
+    "Asiento, volante, reposacabezas y espejos, en ese orden",
+    "Cinturón de todos",
+    "Encender cada luz y saber su testigo",
+    "Limpiaparabrisas, luneta térmica y desempañar",
+    "Claxon y luces de emergencia",
+    "Chaleco, V16 y documentación: saber dónde están"
+   ]
+  ],
+  [
+   "Antes de cada clase",
+   [
+    "Preguntar al profe qué corregimos hoy",
+    "Elegir una sola cosa para mejorar"
+   ]
+  ],
+  [
+   "Ya me salen sin ayuda",
+   [
+    "Arrancar en cuesta sin irme hacia atrás",
+    "Rotonda de varios carriles",
+    "Incorporación a autovía",
+    "Cambio de carril con ángulo muerto",
+    "Giro a la izquierda con tráfico de frente",
+    "Estacionar en línea y en batería",
+    "Seguir carteles 10 minutos sin indicaciones"
+   ]
+  ]
+ ],
+ "faltas": [
+  [
+   "Eliminatoria",
+   "Una sola suspende",
+   [
+    "Saltarte un rojo o no respetar un stop o un ceda",
+    "No ceder y obligar a otro a frenar o esquivarte",
+    "Superar el límite en más de 30 km/h",
+    "Que el profesor tenga que intervenir",
+    "Golpear a alguien, un coche u otro elemento",
+    "Ir en sentido contrario"
+   ]
+  ],
+  [
+   "Deficiente",
+   "Dos suspenden",
+   [
+    "Estorbar claramente a otros",
+    "Superar el límite entre 20 y 30 km/h",
+    "Acercarte demasiado al de delante",
+    "Dejar el coche mal estacionado, muy salido"
+   ]
+  ],
+  [
+   "Leve",
+   "Diez suspenden",
+   [
+    "Acelerar o frenar a tirones",
+    "Superar el límite entre 10 y 20 km/h",
+    "Olvidar una señal sin afectar a nadie"
+   ]
+  ]
+ ],
+ "maniobras": [
+  [
+   "1",
+   "Comprobaciones previas",
+   "Localizas y explicas lo que te pidan del coche"
+  ],
+  [
+   "2",
+   "Instalación en el vehículo",
+   "Asiento, espejos, reposacabezas y cinturón antes de arrancar"
+  ],
+  [
+   "3",
+   "Incorporación a la circulación",
+   "Observas, señalizas y sales sin estorbar"
+  ],
+  [
+   "4",
+   "Progresión normal",
+   "Carril, distancia y velocidad adecuados, ni rápido ni demasiado lento"
+  ],
+  [
+   "5",
+   "Desplazamiento lateral",
+   "Espejos, ángulo muerto, señal y cambio gradual"
+  ],
+  [
+   "6",
+   "Adelantamiento",
+   "Solo donde se puede, con espacio, y volviendo a tiempo"
+  ],
+  [
+   "7",
+   "Intersecciones",
+   "Miras, te colocas, cedes y no la bloqueas"
+  ],
+  [
+   "8",
+   "Cambio de sentido",
+   "Eliges un lugar permitido y con pocos movimientos"
+  ],
+  [
+   "9",
+   "Parada y estacionamiento",
+   "Lugar legal, coche recto y cerca del bordillo"
+  ],
+  [
+   "11",
+   "Obediencia de las señales",
+   "Agentes, semáforos, señales y marcas viales"
+  ],
+  [
+   "12",
+   "Luces",
+   "Las enciendes cuando toca, túneles incluidos"
+  ],
+  [
+   "13",
+   "Manejo de mandos",
+   "Volante, acelerador y freno con suavidad"
+  ],
+  [
+   "14",
+   "Otros mandos",
+   "Limpiaparabrisas, desempañado y claxon cuando hacen falta"
+  ],
+  [
+   "15",
+   "Durante toda la prueba",
+   "Sin golpes, sin intervención del profesor y siguiendo indicaciones"
+  ]
+ ]
+}

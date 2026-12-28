@@ -8,9 +8,9 @@ const done = (api) => dispatchEvent(new CustomEvent("cloud", { detail: api }));
 async function start() {
   if (!config.apiKey || config.apiKey.startsWith("PEGA")) return null;
   const [{ initializeApp }, A, F] = await Promise.all([
-    import(SDK + "firebase-app.js"),
-    import(SDK + "firebase-auth.js"),
-    import(SDK + "firebase-firestore.js"),
+    import(/* @vite-ignore */ SDK + "firebase-app.js"),
+    import(/* @vite-ignore */ SDK + "firebase-auth.js"),
+    import(/* @vite-ignore */ SDK + "firebase-firestore.js"),
   ]);
   const app = initializeApp(config);
   const auth = A.getAuth(app);

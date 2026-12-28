@@ -1,0 +1,182 @@
+[
+  {
+    "titulo": "Uso de las vías",
+    "clases": [
+      {
+        "id": "via",
+        "titulo": "La vía y sus carriles",
+        "consejo": "Marcha atrás en autopista o autovía: nunca, ni un metro."
+      },
+      {
+        "id": "usu",
+        "titulo": "Peatones, ciclistas y usuarios vulnerables",
+        "consejo": "Para un peatón, ser atropellado a 50 km/h es mucho peor que a 30: la velocidad decide si sobrevive."
+      },
+      {
+        "id": "esp",
+        "titulo": "Túneles, pasos a nivel y carriles especiales",
+        "consejo": "Atrapado en un paso a nivel: las personas fuera primero. El coche importa después."
+      },
+      {
+        "id": "vel",
+        "titulo": "Velocidad y distancias",
+        "consejo": "Adecuar la velocidad es poder detenerte dentro del espacio que ves libre."
+      }
+    ]
+  },
+  {
+    "titulo": "Las maniobras",
+    "clases": [
+      {
+        "id": "pri",
+        "titulo": "Prioridad de paso",
+        "consejo": "Ceder el paso es no obligar al otro a cambiar bruscamente ni su trayectoria ni su velocidad."
+      },
+      {
+        "id": "man",
+        "titulo": "Maniobras: girar, incorporarse y marcha atrás",
+        "consejo": "En la rotonda, cambiar de carril obliga a ceder. El de fuera tiene prioridad sobre ti."
+      },
+      {
+        "id": "ade",
+        "titulo": "Adelantamientos",
+        "consejo": "Quitar 20 se calcula sobre el límite de la vía. En una de 90, a 70 como mucho."
+      },
+      {
+        "id": "par",
+        "titulo": "Parada y estacionamiento",
+        "consejo": "Un minuto y medio, pero te bajaste a comprar pan: eso ya es estacionar."
+      }
+    ]
+  },
+  {
+    "titulo": "Las señales",
+    "clases": [
+      {
+        "id": "sen",
+        "titulo": "Jerarquía, agentes y semáforos",
+        "consejo": "El agente puede mandarte seguir con el semáforo en rojo. Le haces caso al agente."
+      },
+      {
+        "id": "sv",
+        "titulo": "Señales verticales",
+        "consejo": "Círculo rojo prohíbe, azul obliga, triángulo avisa y cuadrado informa."
+      },
+      {
+        "id": "mar",
+        "titulo": "Marcas viales y balizamiento",
+        "consejo": "Línea continua: ni para adelantar ni para girar. Si la pisas, es infracción."
+      }
+    ]
+  },
+  {
+    "titulo": "Las luces del vehículo",
+    "clases": [
+      {
+        "id": "luz",
+        "titulo": "Qué luz llevar y cuándo",
+        "consejo": "Con niebla, las largas empeoran la visión porque la luz rebota."
+      },
+      {
+        "id": "lse",
+        "titulo": "Luces de aviso, claxon y placas",
+        "consejo": "Ráfagas para pedir paso o para protestar: infracción. Solo para avisar o evitar un accidente."
+      }
+    ]
+  },
+  {
+    "titulo": "Uso del vehículo",
+    "clases": [
+      {
+        "id": "seg",
+        "titulo": "Cinturón, sillas y casco",
+        "consejo": "El cinturón detrás también es obligatorio: un pasajero sin él puede aplastar al de delante."
+      },
+      {
+        "id": "veh",
+        "titulo": "Carga, pasajeros y remolque",
+        "consejo": "El 10 % se calcula sobre la longitud del coche, no de la carga."
+      }
+    ]
+  },
+  {
+    "titulo": "La documentación",
+    "clases": [
+      {
+        "id": "doc",
+        "titulo": "El permiso de conducir y los puntos",
+        "consejo": "Con 8 puntos, dos despistes con el móvil y te quedas sin carnet."
+      },
+      {
+        "id": "dvh",
+        "titulo": "Documentos del vehículo, seguro e ITV",
+        "consejo": "El seguro obligatorio no te paga a ti tus lesiones si fuiste el culpable."
+      }
+    ]
+  },
+  {
+    "titulo": "Accidentes y factores que intervienen",
+    "clases": [
+      {
+        "id": "con",
+        "titulo": "El conductor: alcohol, drogas, cansancio y móvil",
+        "consejo": "Tu límite como novel dura dos años. La L verde se lleva un año."
+      },
+      {
+        "id": "fac",
+        "titulo": "Por qué ocurren los accidentes",
+        "consejo": "Activa evita, pasiva protege. El ABS es activa; el cinturón, pasiva."
+      }
+    ]
+  },
+  {
+    "titulo": "Comportamiento en caso de accidente",
+    "clases": [
+      {
+        "id": "acc",
+        "titulo": "Averías y emergencias en la vía",
+        "consejo": "Chaleco antes de bajar: fuera del coche, en la vía, eres el usuario más vulnerable."
+      },
+      {
+        "id": "aux",
+        "titulo": "Accidente: qué hacer y primeros auxilios",
+        "consejo": "El orden importa: si no proteges primero, puede haber otro accidente."
+      }
+    ]
+  },
+  {
+    "titulo": "Mecánica y mantenimiento",
+    "clases": [
+      {
+        "id": "mec",
+        "titulo": "El motor y los testigos",
+        "consejo": "Testigo rojo en marcha: parar con seguridad, no seguir hasta casa."
+      },
+      {
+        "id": "neu",
+        "titulo": "Frenos, neumáticos, dirección y suspensión",
+        "consejo": "Neumático con poca presión: más consumo, más temperatura y más desgaste por los bordes."
+      }
+    ]
+  },
+  {
+    "titulo": "Técnicas de conducción",
+    "clases": [
+      {
+        "id": "tec",
+        "titulo": "Técnicas de conducción",
+        "consejo": "Freno antes de la curva, no dentro."
+      },
+      {
+        "id": "met",
+        "titulo": "Conducir con mal tiempo",
+        "consejo": "Con hielo, todo suave: un frenazo o un volantazo y el coche no responde."
+      },
+      {
+        "id": "eco",
+        "titulo": "Conducción eficiente y medio ambiente",
+        "consejo": "Ir a 100 en vez de 120 ahorra bastante combustible y solo alarga un poco el viaje."
+      }
+    ]
+  }
+]

@@ -4,6 +4,22 @@
   "private": true,
   "description": "Preparación para el examen teórico y práctico del permiso B en España",
   "author": "Mauricio Maldonado Iturriago",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "check": "npm run lint && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
+  },
+  "type": "module"
 }
